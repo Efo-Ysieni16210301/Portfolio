@@ -87,6 +87,7 @@ function newProject(): Project {
     tech: [],
     liveUrl: "",
     sourceUrl: "",
+    caseStudyUrl: "",
     visible: false,
     featured: false,
     visual: "violet",
@@ -380,6 +381,7 @@ export default function AdminDashboard() {
                   <div className="admin-fields-grid">
                     <Field label="Live project URL" value={project.liveUrl} onChange={(value) => update((draft) => { draft.projects.items[index].liveUrl = value; })} />
                     <Field label="Source code URL (optional)" value={project.sourceUrl} onChange={(value) => update((draft) => { draft.projects.items[index].sourceUrl = value; })} />
+                    <Field label="Case study URL (optional)" value={project.caseStudyUrl} onChange={(value) => update((draft) => { draft.projects.items[index].caseStudyUrl = value; })} />
                     <Field label="Image URL (optional)" value={project.imageUrl} onChange={(value) => update((draft) => { draft.projects.items[index].imageUrl = value; })} />
                     <label className="admin-field"><span>Card color</span><select value={project.visual} onChange={(event) => update((draft) => { draft.projects.items[index].visual = event.target.value as Project["visual"]; })}><option value="violet">Violet</option><option value="mint">Mint</option><option value="amber">Amber</option></select></label>
                   </div>

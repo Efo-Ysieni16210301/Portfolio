@@ -10,6 +10,7 @@ export type Project = {
   tech: string[];
   liveUrl: string;
   sourceUrl: string;
+  caseStudyUrl: string;
   visible: boolean;
   featured: boolean;
   visual: "violet" | "mint" | "amber";
@@ -123,6 +124,22 @@ export const DEFAULT_CONTENT: SiteContent = {
       "A selection of live projects that show how I approach product design, full-stack engineering, and the details that make software useful.",
     items: [
       {
+        id: "debre-genet-lms",
+        title: "Debre Genet E-Learning Platform",
+        category: "Full-Stack Learning Management System (LMS)",
+        description:
+          "A learning platform designed for Sunday School and adaptable to schools and training centers. It supports students, teachers, parents, and administrators with academic workflows, course enrollment, assessments, attendance, and progress tracking.",
+        note: "",
+        tech: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma ORM", "Neon", "Tailwind CSS", "Vercel"],
+        liveUrl: "https://debre-genet-elearning.vercel.app/",
+        sourceUrl: "",
+        caseStudyUrl: "/projects/debre-genet",
+        visible: true,
+        featured: true,
+        visual: "mint",
+        imageUrl: "",
+      },
+      {
         id: "nechwork",
         title: "Nech Work",
         category: "E-commerce · Full stack",
@@ -132,6 +149,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["Next.js", "TypeScript", "MongoDB", "Firebase", "Chapa"],
         liveUrl: "https://nechwork.vercel.app/",
         sourceUrl: "",
+        caseStudyUrl: "/projects/nech-work",
         visible: true,
         featured: true,
         visual: "violet",
@@ -147,6 +165,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["Next.js", "React", "REST API"],
         liveUrl: "https://imdb16210301.vercel.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "mint",
@@ -162,6 +181,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["JavaScript", "REST API", "LocalStorage"],
         liveUrl: "https://fokify-16210301.netlify.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "amber",
@@ -177,6 +197,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["JavaScript", "Leaflet", "Geolocation"],
         liveUrl: "https://mapty-16210301.vercel.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "mint",
@@ -192,6 +213,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["JavaScript", "LocalStorage", "Data export"],
         liveUrl: "https://typing-16210301.netlify.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "violet",
@@ -207,6 +229,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["JavaScript", "Web Audio API", "i18n"],
         liveUrl: "https://begenaupdate16210301.netlify.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "amber",
@@ -222,6 +245,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["Next.js", "React", "Firebase", "Realtime chat"],
         liveUrl: "https://instagram-16210301.vercel.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "violet",
@@ -237,6 +261,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         tech: ["Next.js", "React", "CSS"],
         liveUrl: "https://google-clone16210301.vercel.app/",
         sourceUrl: "",
+        caseStudyUrl: "",
         visible: true,
         featured: false,
         visual: "mint",
@@ -345,6 +370,7 @@ export function sanitizePortfolioContent(value: unknown): SiteContent {
       tech: list(item.tech, "Project technologies", (tag, tagIndex) => text(tag, `Technology ${tagIndex + 1}`, 80)),
       liveUrl: url(item.liveUrl, "Live project URL"),
       sourceUrl: url(item.sourceUrl, "Source code URL"),
+      caseStudyUrl: url(item.caseStudyUrl ?? "", "Case study URL"),
       visible: boolean(item.visible, "Project visibility"),
       featured: boolean(item.featured, "Featured project"),
       visual: visual as Project["visual"],
